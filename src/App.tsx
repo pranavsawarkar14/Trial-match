@@ -18,6 +18,7 @@ import OrganizationSearch from "./pages/OrganizationSearch";
 import OrganizationSettings from "./pages/OrganizationSettings";
 import OrganizationTrials from "./pages/OrganizationTrials";
 import CreateTrial from "./pages/CreateTrial";
+import Contact from "./pages/Contact";
 
 function App() {
   const [location] = useLocation();
@@ -43,6 +44,7 @@ function App() {
           <Route path="/settings" component={Settings} />
           <Route path="/trials" component={Trials} />
           <Route path="/about" component={About} />
+          <Route path="/contact" component={Contact} />
           {/* Organization Routes */}
           <Route path="/org-dashboard" component={OrganizationDashboard} />
           <Route path="/org-trials" component={OrganizationTrials} />

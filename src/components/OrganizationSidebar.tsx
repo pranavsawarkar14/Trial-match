@@ -1,57 +1,70 @@
-import { 
-  Home, 
-  FlaskConical, 
-  Search, 
-  BarChart3, 
-  Settings, 
+import {
+  Home,
+  FlaskConical,
+  Search,
+  BarChart3,
+  Settings,
   Sparkles,
   Plus,
   Menu,
-  X
+  X,
+  LogOut
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { Link, useLocation } from "wouter";
 import { useState } from "react";
 
+// Temporary mock for testing
+const useAuth = () => ({
+  user: null,
+  logout: () => { },
+});
+
 const organizationSidebarItems = [
-  { 
-    icon: Home, 
-    label: "Dashboard", 
+  {
+    icon: Home,
+    label: "Dashboard",
     path: "/org-dashboard"
   },
-  { 
-    icon: FlaskConical, 
-    label: "Trials", 
+  {
+    icon: FlaskConical,
+    label: "Trials",
     path: "/org-trials"
   },
-  { 
-    icon: Plus, 
-    label: "Create Trial", 
+  {
+    icon: Plus,
+    label: "Create Trial",
     path: "/create-trial"
   },
 
-  { 
-    icon: Search, 
-    label: "Search Patients", 
+  {
+    icon: Search,
+    label: "Search Patients",
     path: "/org-search"
   },
-  { 
-    icon: BarChart3, 
-    label: "Analytics", 
+  {
+    icon: BarChart3,
+    label: "Analytics",
     path: "/org-analytics"
   },
 
-  { 
-    icon: Settings, 
-    label: "Settings", 
+  {
+    icon: Settings,
+    label: "Settings",
     path: "/org-settings"
   },
 ];
 
 const OrganizationSidebar = () => {
-  const [location] = useLocation();
+  const [location, setLocation] = useLocation();
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  
+  const { logout } = useAuth();
+
+  const handleLogout = () => {
+    logout();
+    setLocation("/");
+  };
+
   return (
     <>
       {/* Mobile Menu Button */}
@@ -64,7 +77,7 @@ const OrganizationSidebar = () => {
 
       {/* Mobile Overlay */}
       {isMobileMenuOpen && (
-        <div 
+        <div
           className="lg:hidden fixed inset-0 bg-black bg-opacity-50 z-40"
           onClick={() => setIsMobileMenuOpen(false)}
         />
@@ -113,6 +126,20 @@ const OrganizationSidebar = () => {
             );
           })}
         </nav>
+
+        {/* Logout Button */}
+        <div className="mt-auto pt-6">
+          <button
+            onClick={() => {
+              handleLogout();
+              setIsMobileMenuOpen(false);
+            }}
+            className="flex items-center gap-3 px-4 py-3 rounded-lg transition-all duration-200 text-muted-foreground hover:bg-red-50 hover:text-red-600 w-full"
+          >
+            <LogOut className="w-5 h-5" />
+            <span className="font-medium">Logout</span>
+          </button>
+        </div>
       </div>
     </>
   );

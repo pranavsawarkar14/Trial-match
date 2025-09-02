@@ -1,4 +1,3 @@
-import Header from "@/components/Header";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -7,7 +6,6 @@ import { Mail, Phone, MapPin, Clock } from "lucide-react";
 const Contact = () => {
   return (
     <div className="min-h-screen bg-background">
-      <Header />
       
       <main className="container mx-auto px-6 py-16">
         <div className="max-w-6xl mx-auto">
@@ -16,7 +14,7 @@ const Contact = () => {
               Contact Us
             </h1>
             <p className="text-xl text-muted-foreground">
-              Get in touch with our team to learn more about TrialMatch AI
+              Get in touch with our team to learn more about Trial Match
             </p>
           </div>
 
@@ -71,8 +69,8 @@ const Contact = () => {
                     </div>
                     <div>
                       <h4 className="font-semibold mb-1">Email</h4>
-                      <p className="text-muted-foreground">contact@trialmatch.ai</p>
-                      <p className="text-muted-foreground">support@trialmatch.ai</p>
+                      <p className="text-muted-foreground">contact@trialmatch.com</p>
+                      <p className="text-muted-foreground">support@trialmatch.com</p>
                     </div>
                   </div>
                   
